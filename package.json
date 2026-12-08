@@ -1,7 +1,7 @@
 {
-  "name": "project-demo-video-skill",
+  "name": "demo-director-skill",
   "private": true,
-  "description": "Scripts for the project-demo-video Claude Code skill",
+  "description": "Scripts for the demo-director Claude Code skill",
   "type": "module",
   "dependencies": {
     "playwright": "^1.65.2"

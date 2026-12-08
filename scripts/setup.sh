@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup for the project-demo-video skill (macOS with Homebrew).
+# One-time setup for the demo-director skill (macOS with Homebrew).
 # Installs only what is missing: ffmpeg + codec libraries, Node.js, Playwright + Chromium
 # (into this skill's folder), Rust, cargo-fframes, and the fframes-video skill.
 # Usage: bash scripts/setup.sh

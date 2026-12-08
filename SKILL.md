@@ -1,9 +1,9 @@
 ---
-name: project-demo-video
-description: Make a polished demo video (MP4 with intro, step captions, music and end card) of the user's web project - records the live site with Playwright, then edits it with fframes into a step-by-step product demo, at the size, length and format the user asks for. Use when the user asks for a demo video, product demo, walkthrough, promo or showcase video of a project, site or app, or invokes /project-demo-video.
+name: demo-director
+description: Make a polished demo video (MP4 with intro, step captions, music and end card) of the user's web project - records the live site with Playwright, then edits it with fframes into a step-by-step product demo, at the size, length and format the user asks for. Use when the user asks for a demo video, product demo, walkthrough, promo or showcase video of a project, site or app, or invokes /demo-director.
 ---
 
-# Project demo video
+# Demo Director
 
 Two stages, each driven by one JSON file you write:
 

@@ -1,4 +1,4 @@
-# project-demo-video
+# Demo Director
 
 A [Claude Code](https://claude.com/claude-code) skill that turns a live web project into a polished demo video. Tell Claude in the chat where the video is going and any requirements (size or aspect ratio, length, file-size limit). It adapts the video to fit.
 
@@ -35,10 +35,10 @@ The setup script installs everything else:
 
 ```bash
 # 1. Install the skill for Claude Code
-npx skills add ahmedtehseen/project-demo-video -g -a claude-code -y
+npx skills add ahmedtehseen/demo-director -g -a claude-code -y
 
 # 2. Install the prerequisites (skips anything already installed)
-bash ~/.claude/skills/project-demo-video/scripts/setup.sh
+bash ~/.claude/skills/demo-director/scripts/setup.sh
 ```
 
 If `cargo` isn't found in new terminals afterwards, add this line to `~/.zshenv`:
@@ -54,7 +54,7 @@ Start a new Claude Code session so the skill loads.
 In Claude Code:
 
 ```
-/project-demo-video make a demo of https://my-project.com: sign up, create a board, invite a teammate
+/demo-director make a demo of https://my-project.com: sign up, create a board, invite a teammate
 ```
 
 Or just ask: *"make a 30-second demo video of my-project.com"*. Add any size, length or platform requirements in the same message or later in the chat.
