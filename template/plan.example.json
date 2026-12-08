@@ -1,0 +1,41 @@
+{
+  "url": "https://streamwise.tehseenahmed.me/",
+  "viewport": [1280, 720],
+  "actions": [
+    { "do": "click", "target": { "role": "button", "name": "Portfolio Assistant" } },
+    { "do": "waitFor", "timeout": 30000, "mark": "ready",
+      "js": "(() => { const t = document.querySelector('textarea'); return t && !t.placeholder.toLowerCase().includes('loading'); })()" },
+    { "do": "wait", "ms": 800 },
+
+    { "do": "snapshot", "selector": ".knowledge-panel", "as": "q1_before" },
+    { "do": "type", "target": { "selector": "textarea" }, "text": "What are your core technical skills and architecture experience?", "markBefore": "q1_typing" },
+    { "do": "wait", "ms": 500 },
+    { "do": "click", "target": { "role": "button", "name": "Ask question" }, "mark": "q1_asked" },
+    { "do": "waitChange", "selector": ".knowledge-panel", "from": "q1_before", "and": "document.querySelector('.source-reference-list button')", "timeout": 60000 },
+    { "do": "waitStable", "selector": ".knowledge-panel", "ms": 2000, "mark": "q1_answer" },
+    { "do": "scrollTo", "target": { "text": "Grounded Answer", "last": true }, "offset": 40 },
+    { "do": "wait", "ms": 3000 },
+    { "do": "click", "target": { "selector": ".source-reference-list button", "nth": 0 }, "markBefore": "q1_sources" },
+    { "do": "scrollTo", "target": { "selector": ".source-excerpt" }, "offset": 160 },
+    { "do": "wait", "ms": 3500 },
+    { "do": "click", "target": { "selector": ".source-reference-list button", "nth": 1 } },
+    { "do": "scrollTo", "target": { "selector": ".source-excerpt" }, "offset": 160 },
+    { "do": "wait", "ms": 3500, "mark": "q1_done" },
+
+    { "do": "scrollTop", "selector": ".knowledge-panel" },
+    { "do": "snapshot", "selector": ".knowledge-panel", "as": "q2_before" },
+    { "do": "type", "target": { "selector": "textarea" }, "text": "Tell me about a challenging project and how you solved it.", "markBefore": "q2_typing" },
+    { "do": "wait", "ms": 500 },
+    { "do": "click", "target": { "role": "button", "name": "Ask question" }, "mark": "q2_asked" },
+    { "do": "waitChange", "selector": ".knowledge-panel", "from": "q2_before", "and": "document.querySelector('.source-reference-list button')", "timeout": 60000 },
+    { "do": "waitStable", "selector": ".knowledge-panel", "ms": 2000, "mark": "q2_answer" },
+    { "do": "scrollTo", "target": { "text": "Grounded Answer", "last": true }, "offset": 40 },
+    { "do": "wait", "ms": 3000 },
+    { "do": "click", "target": { "selector": ".source-reference-list button", "nth": 0 }, "markBefore": "q2_sources" },
+    { "do": "scrollTo", "target": { "selector": ".source-excerpt" }, "offset": 160 },
+    { "do": "wait", "ms": 3500 },
+    { "do": "click", "target": { "selector": ".source-reference-list button", "nth": 1 } },
+    { "do": "scrollTo", "target": { "selector": ".source-excerpt" }, "offset": 160 },
+    { "do": "wait", "ms": 3500, "mark": "q2_done" }
+  ]
+}

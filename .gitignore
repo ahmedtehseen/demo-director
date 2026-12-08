@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+target/
+template/footage/
+template/media/music.wav
+template/media/tick.wav
+*.mp4
+*.webm
+.DS_Store

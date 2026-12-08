@@ -1,0 +1,93 @@
+# project-demo-video
+
+A [Claude Code](https://claude.com/claude-code) skill that turns a live web project into a polished demo video, for an Upwork portfolio, LinkedIn or a client email.
+
+Give it a URL and say what to show. Claude then:
+
+1. **Explores** the site to find the buttons, inputs and scroll panels it needs.
+2. **Records** the flow in a real Chromium window using [Playwright](https://playwright.dev), following a JSON plan of clicks, typing, waits and scrolls. It saves named timing marks such as `q1_asked` and `q1_answer`.
+3. **Edits** the recording with [fframes](https://fframes.studio):
+   - an animated intro title
+   - the recording inside a browser window
+   - a step rail (for example Ask → Answer → Sources) that follows the recording
+   - slow parts sped up and zooms on small details
+   - an end card with the URL
+   - music
+4. **Delivers** a 1920×1080 H.264/AAC MP4, ready to upload.
+
+Cut points come from the marks, never from hand-measured timestamps, so a new recording only needs a re-render.
+
+## Requirements
+
+- macOS with [Homebrew](https://brew.sh). The fframes template uses the Metal GPU backend. Linux needs a Vulkan backend in `template/Cargo.toml`.
+- [Claude Code](https://claude.com/claude-code)
+
+The setup script installs everything else:
+
+| Tool | Used for |
+| --- | --- |
+| ffmpeg, pkg-config, x264, x265, opus, nasm, ninja | video encoding; libraries fframes links against |
+| Node.js + Playwright + Chromium | exploring and recording the site |
+| Rust + `cargo-fframes` | building and rendering the video |
+| [`fframes-video`](https://fframes.studio) skill | fframes API reference for Claude |
+
+## Install
+
+```bash
+# 1. Install the skill for Claude Code
+npx skills add ahmedtehseen/project-demo-video -g -a claude-code -y
+
+# 2. Install the prerequisites (skips anything already installed)
+bash ~/.claude/skills/project-demo-video/scripts/setup.sh
+```
+
+If `cargo` isn't found in new terminals afterwards, add this line to `~/.zshenv`:
+
+```sh
+. "$HOME/.cargo/env"
+```
+
+Start a new Claude Code session so the skill loads.
+
+## Use
+
+In Claude Code:
+
+```
+/project-demo-video make a demo of https://my-project.com: sign up, create a board, invite a teammate
+```
+
+Or just ask: *"make a demo video of my-project.com for my Upwork portfolio"*.
+
+Claude asks only for what's missing, such as a demo login, rate limits, or the intro and end-card wording. It works in `./demo-video/<project>/`:
+
+```
+plan.json          what to do in the browser
+recording/         raw.mp4, timeline.json (marks), contact sheets
+video/             the fframes project; video.json holds the wording, steps, shots and colors
+<project>-demo.mp4 the final video
+```
+
+The first video build takes about 1–2 minutes. After that, changes to `video.json` re-render without rebuilding.
+
+## Customize
+
+- **Music:** the default music and click sounds are generated placeholders. Replace `video/media/music.wav` with your own track and re-render. To use a track for every future video, put it at `template/media/music.wav` in this skill.
+- **Colors:** set `colors.accent` and the other colors in `video.json` to match the product's brand.
+- **Example:** `template/plan.example.json` and `template/video.example.json` are a complete, working example. They show a portfolio Q&A assistant: ask a question, get a grounded answer, open the cited sources.
+
+## Files
+
+```
+SKILL.md                 instructions Claude follows
+scripts/setup.sh         one-time prerequisite installer
+scripts/probe.mjs        lists a page's buttons, inputs and scroll containers
+scripts/record.mjs       records a plan, writes raw.mp4 + timeline.json + contact sheets
+scripts/actions.mjs      the plan actions (click, type, waitChange, scrollTo, mark, ...)
+scripts/new-project.sh   creates a video project from the template and a recording
+template/                the fframes project (Rust) plus example plan and video config
+```
+
+## License
+
+MIT. DM Sans (`template/media/DMSans-Medium.ttf`) is under the SIL Open Font License (`template/media/OFL.txt`).

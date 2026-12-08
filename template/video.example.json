@@ -1,0 +1,33 @@
+{
+  "brand": "Streamwise",
+  "window_label": "streamwise.tehseenahmed.me",
+  "intro": {
+    "lines": ["Ask about", "my work."],
+    "subtitle": "Answers from my project documents, sources included."
+  },
+  "steps": [
+    { "title": "Ask", "text": "Type any question about my projects." },
+    { "title": "Answer", "text": "Written from the documents I selected." },
+    { "title": "Sources", "text": "Every answer points to the exact lines." }
+  ],
+  "group_label": "QUESTION",
+  "shots": [
+    { "step": 0, "group": 1, "segments": [
+      { "from": "q1_typing", "to": "q1_asked", "speed": 1.6 },
+      { "from": "q1_asked", "to": "q1_answer", "speed": 6, "status": "Searching 11 documents" }
+    ] },
+    { "step": 1, "group": 1, "segments": [ { "from": "q1_answer", "to": "q1_sources", "speed": 1.6 } ] },
+    { "step": 2, "group": 1, "zoom": { "x": 720, "y": 420 }, "segments": [ { "from": "q1_sources", "to": "q1_done", "speed": 2 } ] },
+    { "step": 0, "group": 2, "segments": [
+      { "from": "q2_typing", "to": "q2_asked", "speed": 1.6 },
+      { "from": "q2_asked", "to": "q2_answer", "speed": 6, "status": "Searching 11 documents" }
+    ] },
+    { "step": 1, "group": 2, "segments": [ { "from": "q2_answer", "to": "q2_sources", "speed": 1.6 } ] },
+    { "step": 2, "group": 2, "zoom": { "x": 720, "y": 420 }, "segments": [ { "from": "q2_sources", "to": "q2_done", "speed": 2 } ] }
+  ],
+  "outro": {
+    "eyebrow": "TRY IT YOURSELF",
+    "headline": "streamwise.tehseenahmed.me",
+    "line": "Every answer shows where it came from."
+  }
+}
