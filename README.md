@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/ahmedtehseen/demo-director/releases/download/v1.0.0/demo-director-example.mp4">
-    <img src="https://github.com/ahmedtehseen/demo-director/releases/download/v1.0.0/demo-director.gif" width="800" alt="Example video made with Demo Director: an intro title, then the recorded site in a browser window next to an Ask, Answer, Sources step rail, zooming in on the cited sources">
+    <img src="https://raw.githubusercontent.com/ahmedtehseen/demo-director/assets/demo-director.gif" width="800" alt="Example video made with Demo Director: an intro title, then the recorded site in a browser window next to an Ask, Answer, Sources step rail, zooming in on the cited sources">
   </a>
   <br>
   <sub>Made with Demo Director from a recording of <a href="https://streamwise.tehseenahmed.me">streamwise.tehseenahmed.me</a>. <a href="https://github.com/ahmedtehseen/demo-director/releases/download/v1.0.0/demo-director-example.mp4">Watch the full 35-second video with sound</a>.</sub>
