@@ -1,6 +1,6 @@
 ---
 name: project-demo-video
-description: Make a polished demo video (MP4, 1920x1080, music, intro and end card) of one of the user's web projects - records the live site with Playwright, then edits it with fframes into a step-by-step product demo for Upwork, a portfolio or social posts. Use when the user asks for a demo video, product demo, walkthrough video or portfolio video of a project, site or app, or invokes /project-demo-video.
+description: Make a polished demo video (MP4 with intro, step captions, music and end card) of the user's web project - records the live site with Playwright, then edits it with fframes into a step-by-step product demo, at the size, length and format the user asks for. Use when the user asks for a demo video, product demo, walkthrough, promo or showcase video of a project, site or app, or invokes /project-demo-video.
 ---
 
 # Project demo video
@@ -37,7 +37,9 @@ load it before changing the template's Rust code.
 ## 1. Brief (ask only for what is missing)
 
 - The project URL, and what the viewer should see it do (the 1-3 flows worth showing).
-- Who watches and where (Upwork portfolio, LinkedIn, client email). Default: Upwork, 30-45 s.
+- Where it will be shown and the requirements the user gives in the chat: size or aspect
+  ratio, length, file-size limit, anything the platform needs. Use what they say; ask only when
+  it changes the result. With nothing given: 16:9 1920x1080, 30-45 s.
 - Anything that limits recording: a login (ask the user for a demo account; never guess
   credentials), rate limits or daily quotas (record once, probe without submitting), data
   that must not be shown.
@@ -112,11 +114,30 @@ Write `video/video.json` (fields documented on `Config` at the top of `template/
 ```bash
 cd video && cargo build --release      # first build ~1-2 min; later builds are incremental
 B=./target/release/demo-video          # video.json / timeline.json are read at startup: no rebuild needed for edits
-$B timeline                            # scenes and durations; aim for 30-45 s
+$B timeline                            # scenes and durations; match the requested length (default 30-45 s)
 $B inspect --pops                      # fix any error; pops inside the recording (pages changing) are expected
 $B strip -n 16 --columns 4 --width 360 # contact sheet strip.png
 $B audio analyze                       # about -14 LUFS; adjust "music_gain_db"
 ```
+
+### Size and format
+
+The layout is drawn on a 1920x1080 grid and scaled to the output size.
+
+- **Another 16:9 size** (1280x720, 3840x2160): change `WIDTH` and `HEIGHT` at the top of
+  `video/src/lib.rs` and rebuild. Nothing else changes. At sizes other than 1920x1080,
+  `inspect` reports false "cut off by the canvas edge" warnings (it compares grid positions with
+  the output size): check those frames by eye instead.
+- **Square (1080x1080) or portrait (1080x1920)**: the side-by-side layout (rail left, window
+  right) does not fit. Load the `fframes-video` skill and rework the layout constants and
+  `rail`/`window` positions in `video/src/lib.rs` for the new grid and viewBox: for example
+  the rail as a compact row above the window, and for portrait the content inside the middle 80%
+  of the height, since platform UI covers the top and bottom. Record at an aspect that suits
+  the target (`viewport` in plan.json, e.g. [720, 1280] for a mobile view) and set
+  `recording` in video.json to match.
+- **File-size limit**: raise `crf` in `video/src/main.rs` (`codec_params`; 20 by default, ~26
+  halves the size), or render a smaller 16:9 size. Shorten the video if that is not enough.
+- **Length**: tune segment speeds and the intro/outro `seconds`, or drop shots.
 
 Images over a few hundred KB may not be viewable: shrink before reading, e.g.
 `ffmpeg -y -loglevel error -i strip.png -vf scale=1000:-1 -q:v 8 strip.jpg`; check details with
@@ -134,7 +155,8 @@ $B render -o ../<name>-demo.mp4
 ffprobe -v error -show_entries stream=codec_type,width,height,nb_frames,duration ../<name>-demo.mp4
 ```
 
-The output is H.264 + AAC, 1920x1080, 30 fps: it uploads to Upwork, LinkedIn and YouTube as is.
+The output is an H.264 + AAC MP4 at 30 fps. Check it against the brief (size, length, file
+size) before handing it over.
 Tell the user the path and length, that the music and clicks are generated placeholders (they
 can drop their own track at `video/media/music.wav` and re-render), and offer the live
 preview with sound: `cd <abs path>/video && cargo run --release -- preview 0s`.

@@ -21,8 +21,12 @@ use std::sync::{LazyLock, OnceLock};
 
 include_media_dir!(pub struct DemoMedia, "media", stereo);
 
+/// Output size. Any 16:9 size works (1280x720, 3840x2160): everything is laid out on the
+/// 1920x1080 grid below and scaled. Square or portrait needs a new layout.
 pub const WIDTH: usize = 1920;
 pub const HEIGHT: usize = 1080;
+/// The layout grid (the SVG viewBox).
+const GRID_H: f32 = 1080.0;
 
 /// The recording in `footage/` (loaded at runtime; video files cannot be embedded).
 pub const FOOTAGE: &str = "raw.mp4";
@@ -199,7 +203,7 @@ const CARD_X: f32 = 600.0;
 const CARD_W: f32 = 1200.0;
 const BAR_H: f32 = 48.0;
 fn screen_h() -> f32 { CARD_W * cfg().recording[1] / cfg().recording[0] }
-fn card_y() -> f32 { ((HEIGHT as f32 - screen_h() - BAR_H) / 2.0).round() }
+fn card_y() -> f32 { ((GRID_H - screen_h() - BAR_H) / 2.0).round() }
 fn screen_y() -> f32 { card_y() + BAR_H }
 fn screen_scale() -> f32 { CARD_W / cfg().recording[0] }
 

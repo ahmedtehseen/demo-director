@@ -1,6 +1,6 @@
 # project-demo-video
 
-A [Claude Code](https://claude.com/claude-code) skill that turns a live web project into a polished demo video, for an Upwork portfolio, LinkedIn or a client email.
+A [Claude Code](https://claude.com/claude-code) skill that turns a live web project into a polished demo video. Tell Claude in the chat where the video is going and any requirements (size or aspect ratio, length, file-size limit). It adapts the video to fit.
 
 Give it a URL and say what to show. Claude then:
 
@@ -13,7 +13,7 @@ Give it a URL and say what to show. Claude then:
    - slow parts sped up and zooms on small details
    - an end card with the URL
    - music
-4. **Delivers** a 1920×1080 H.264/AAC MP4, ready to upload.
+4. **Delivers** an H.264/AAC MP4 at the size and length you asked for (16:9 1920×1080 if you don't say).
 
 Cut points come from the marks, never from hand-measured timestamps, so a new recording only needs a re-render.
 
@@ -57,7 +57,7 @@ In Claude Code:
 /project-demo-video make a demo of https://my-project.com: sign up, create a board, invite a teammate
 ```
 
-Or just ask: *"make a demo video of my-project.com for my Upwork portfolio"*.
+Or just ask: *"make a 30-second demo video of my-project.com"*. Add any size, length or platform requirements in the same message or later in the chat.
 
 Claude asks only for what's missing, such as a demo login, rate limits, or the intro and end-card wording. It works in `./demo-video/<project>/`:
 
