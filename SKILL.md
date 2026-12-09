@@ -28,11 +28,16 @@ SKILL = the folder of this file. Paths below use `$SKILL`.
 ls $SKILL/node_modules/playwright >/dev/null && ffmpeg -version | head -1 && ls ~/.cargo/bin/cargo-fframes
 ```
 
-If anything is missing, run `bash $SKILL/scripts/setup.sh` (macOS + Homebrew; it installs
+If anything is missing, run `bash $SKILL/scripts/setup.sh` (macOS with Homebrew, or Linux with
+apt or pacman, which asks for sudo; it installs
 only what is missing: ffmpeg and codec libraries, Node, Playwright + Chromium into `$SKILL`,
 Rust, cargo-fframes, the fframes-video skill). If `cargo` is not on PATH, prefix commands with
 `PATH="$HOME/.cargo/bin:$PATH"`. The `fframes-video` skill documents the fframes API in depth;
 load it before changing the template's Rust code.
+
+Rendering uses the GPU (Metal on macOS, Vulkan on Linux, picked at build time). On a machine
+without a GPU or Vulkan driver (servers, CI, containers), add `--renderer skia-cpu` to every
+`$B ...` command below: same output, slower.
 
 ## 1. Brief (ask only for what is missing)
 
@@ -82,7 +87,8 @@ Actions are documented at the top of `scripts/actions.mjs`. Rules that make good
 node $SKILL/scripts/record.mjs plan.json recording
 ```
 
-It opens a visible browser (do not close it), and writes `recording/raw.mp4`,
+It opens a visible browser (do not close it); on Linux without a display it records headless
+(force either way with `"headless": true|false` in plan.json). It writes `recording/raw.mp4`,
 `recording/timeline.json` and contact sheets `recording/sheet-NN.jpg` (one frame per second,
 8 per sheet). If an action fails it exits 1 and records `"error"` in timeline.json: read the
 sheets to see what was on screen, fix the plan, record again. A site that stops answering

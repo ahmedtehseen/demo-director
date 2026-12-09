@@ -4,6 +4,8 @@
 //        <out-dir>/timeline.json  { "marks": { name: seconds }, "duration": seconds, "error"?: "..." },
 //        <out-dir>/sheet-NN.jpg   small contact sheets, one frame per second, 8 per sheet.
 // Exit code 1 when an action fails; the partial recording and marks are still written.
+// The browser window is visible, except on Linux without a display (a server, CI) or with
+// "headless": true in the plan; headless recordings look the same.
 import { chromium } from "playwright";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -22,7 +24,10 @@ rmSync(rawDir, { recursive: true, force: true });
 mkdirSync(rawDir, { recursive: true });
 
 const [w, h] = plan.viewport ?? [1280, 720];
-const browser = await chromium.launch({ headless: false, slowMo: plan.slowMo ?? 60 });
+const noDisplay = process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY;
+const headless = plan.headless ?? noDisplay;
+if (headless) console.log("recording headless (no visible window)");
+const browser = await chromium.launch({ headless, slowMo: plan.slowMo ?? 60 });
 const context = await browser.newContext({
   viewport: { width: w, height: h },
   recordVideo: { dir: rawDir, size: { width: w, height: h } },

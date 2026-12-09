@@ -27,14 +27,17 @@ Cut points come from the marks, never from hand-measured timestamps, so a new re
 
 ## Requirements
 
-- macOS with [Homebrew](https://brew.sh). The fframes template uses the Metal GPU backend. Linux needs a Vulkan backend in `template/Cargo.toml`.
+- **macOS** (Apple Silicon or Intel) with [Homebrew](https://brew.sh), or **Linux** with `apt` (Debian, Ubuntu) or `pacman` (Arch)
 - [Claude Code](https://claude.com/claude-code)
+- Linux only: Node.js 18 or newer (macOS gets it from Homebrew)
+
+Rendering runs on the GPU: Metal on macOS, Vulkan on Linux. The platform is picked automatically. On a machine without a GPU, such as a server or CI, add `--renderer skia-cpu` to the video commands. On Linux without a display, the site is recorded headless, with no visible browser window.
 
 The setup script installs everything else:
 
 | Tool | Used for |
 | --- | --- |
-| ffmpeg, pkg-config, x264, x265, opus, nasm, ninja | video encoding; libraries fframes links against |
+| ffmpeg, codec and build libraries (x264, x265, opus, nasm, ninja, clang on Linux, Vulkan loader on Linux) | video encoding; libraries fframes links against |
 | Node.js + Playwright + Chromium | exploring and recording the site |
 | Rust + `cargo-fframes` | building and rendering the video |
 | [`fframes-video`](https://fframes.studio) skill | fframes API reference for Claude |
@@ -49,7 +52,9 @@ npx skills add ahmedtehseen/demo-director -g -a claude-code -y
 bash ~/.claude/skills/demo-director/scripts/setup.sh
 ```
 
-If `cargo` isn't found in new terminals afterwards, add this line to `~/.zshenv`:
+On Linux the script asks for `sudo` to install system packages.
+
+If `cargo` isn't found in new terminals afterwards, add this line to `~/.zshenv` (zsh) or `~/.bashrc` (bash):
 
 ```sh
 . "$HOME/.cargo/env"
@@ -98,4 +103,4 @@ template/                the fframes project (Rust) plus example plan and video 
 
 ## License
 
-MIT. DM Sans (`template/media/DMSans-Medium.ttf`) is under the SIL Open Font License (`template/media/OFL.txt`).
+MIT. DM Sans (`template/media/DMSans-Medium.ttf`) is under the SIL Open Font License (`template/OFL-DMSans.txt`).

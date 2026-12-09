@@ -4,11 +4,9 @@
     any(target_os = "macos", target_os = "linux"), not(target_feature = "crt-static"),
 ))]
 use fframes_dylib as _;
-use demo_video::{Config, DemoMedia, DemoVideo, HEIGHT, Timeline, WIDTH};
+use demo_video::{Config, DemoMedia, DemoVideo, Timeline};
 use fframes::{CombinedMediaProvider, EncoderOptions, MediaDirectory, MediaProvider, RenderOptions, StaticMediaProvider, cli};
-use fframes_skia_renderer::{
-    SkiaFFramesRenderer, SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig, metal::SkiaMetalCtx,
-};
+use fframes_skia_renderer::{SkiaPipelineConcurrencyPolicy, SkiaPipelineConfig, cli::SkiaRenderers};
 use fframes::cli::clap; // the derive below expands to `clap::...`
 use std::process::ExitCode;
 
@@ -48,7 +46,6 @@ fn main() -> ExitCode {
     let footage = footage_dir.process_media_source().expect("footage");
     let media = CombinedMediaProvider::from([&static_media as &dyn MediaProvider, &footage]);
     let video = DemoVideo::new(&static_media, &timeline);
-    let gpu = SkiaMetalCtx::new(WIDTH, HEIGHT).expect("GPU context");
 
     cli::new(
         &video,
@@ -63,13 +60,12 @@ fn main() -> ExitCode {
         },
     )
     .args(args)
-    .backend(
-        SkiaFFramesRenderer::new_metal(
-            &gpu,
-            SkiaPipelineConfig { concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance, ..Default::default() },
-        )
-        .expect("skia renderer"),
-    )
+    // Skia on the GPU (Metal on macOS, Vulkan on Linux). Without a GPU (a server, CI):
+    // add `--renderer skia-cpu` to any command.
+    .renderers(SkiaRenderers::gpu(SkiaPipelineConfig {
+        concurrency_policy: SkiaPipelineConcurrencyPolicy::MaxPerformance,
+        ..Default::default()
+    }))
     .preview(fframes_native_player::cli_preview)
     .default_output("out.mp4")
     .run()

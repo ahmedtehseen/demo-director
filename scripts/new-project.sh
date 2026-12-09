@@ -10,7 +10,7 @@ REC="${2:?usage: new-project.sh <project-dir> <recording-dir>}"
 [ -f "$REC/raw.mp4" ] && [ -f "$REC/timeline.json" ] || { echo "error: $REC needs raw.mp4 and timeline.json" >&2; exit 1; }
 
 mkdir -p "$PROJECT"
-for f in Cargo.toml Cargo.lock build.rs src tools media; do
+for f in Cargo.toml Cargo.lock build.rs src tools media OFL-DMSans.txt; do
   [ -e "$PROJECT/$f" ] || cp -R "$SKILL/template/$f" "$PROJECT/$f"
 done
 mkdir -p "$PROJECT/footage"
